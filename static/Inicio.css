@@ -1,0 +1,595 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-size: 16px;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}
+body{
+    background-color: rgb(240, 228, 184);
+     min-height: 100vh;
+}
+.Panel{
+    min-height: 100vh;
+    display: grid;
+    gap: 10px;
+   
+    grid-template: 
+    "Encabezado" auto
+    "Menu" 20px
+    "contenido" auto 
+    "Lateral" auto
+    "Pie"auto;
+}
+
+@media (min-width: 900px) {
+  .Panel {
+    grid-template:
+    "Encabezado Encabezado Encabezado" auto
+    "Menu Menu Menu" 50px
+    "contenido contenido Lateral" auto
+    "Pie         Pie         Pie"  auto /2fr 4fr 2fr;
+}
+}
+.Encabezado {
+  grid-area: Encabezado;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  z-index: 10; 
+  padding: 15px 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: opacity 0.5s ease, height 0.5s ease;
+}
+
+.fondo-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("imagenes/pexels-rickyrecap-1907785.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: brightness(60%) blur(1px); 
+  z-index: 1;
+}
+.contenido-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: white;
+  text-shadow: 1px 1px 4px black;
+}
+
+.Encabezado h1{
+    font-size: 3rem;
+    font-style: italic;
+    font-family:cursive;
+    text-transform:capitalize;
+    text-shadow: 1px 3px 2px gray;
+}
+/* Ocultar completamente el header al hacer scroll */
+.ocultar-header {
+  opacity: 0;
+  pointer-events: none;
+  height: 0;
+  overflow: hidden;
+  transition: opacity 0.5s ease, height 0.5s ease;
+}
+.Menu{
+    background-color: rgb(186, 153, 105);
+    grid-area: Menu;
+    padding: 5px 0;
+    display:flex;
+    top: 100px;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 15px 15px 20px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    z-index: 999; 
+    transition: all 0.5s ease;
+}
+.Menu.scrolled {
+  top: 0;
+  height: 80px;
+  
+}
+
+
+.links{
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+.links li{
+    margin: 0 10px;
+}
+.links li a{
+    padding: 10px 15px;
+    display: inline-block;
+    text-decoration: none;
+    color: rgb(100, 84, 57);
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+    
+    }
+.links li a:hover{
+    color: rgb(63, 49, 29);
+    transform: scale(1.2);
+    border-radius: 10px;
+   
+}
+.carrito i {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Cuando se hace scroll, activar logo-navbar */
+/* Logo principal en el encabezado */
+.logo-principal {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin: 15px auto;
+  transition: opacity 0.5s ease;
+}
+
+/* Logo en la barra de navegación, oculto por defecto */
+#logo-navbar {
+  display: none;
+  height:100px;
+  transition: opacity 0.3s ease;
+  margin-left: 40px;
+}
+
+/* Cuando haces scroll, cambia los logos */
+#menu.scrolled #logo-navbar {
+  display: block;
+}
+
+#menu.scrolled ~ .Encabezado #logo-principal {
+  display: none;
+}
+
+
+
+.Contenido{
+    background-color:rgba(186, 154, 105, 0.253);
+    grid-area: contenido;
+    border-radius: 15px;
+    margin-left: 10px;
+    margin-top: 100px;
+   
+}
+.oferta h1{
+    text-align: center;
+    font-size:40px;
+    font-weight: bold;
+    color: rgb(63, 49, 29);
+}
+/*tarjetas*/
+.oferta{
+    margin: 20px;
+}
+.oferta h2{
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+.cont-tarjetas{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+
+}
+.tarjetas{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+    background-color: rgb(186, 153, 105);;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px black;
+    width: 200px;
+    overflow: hidden;
+    text-align: center;
+    padding: 10px;
+   transition: transform 0.5s ease;
+}
+.tarjetas img{
+    width:100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 5px;
+   
+}
+.tarjetas button{
+    margin-top: auto;
+    padding: 10px;
+    background-color: rgb(29, 129, 29);
+    color:aliceblue;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: background 0.3s;
+    width: 100%;
+}
+.tarjetas button:hover{
+    background-color: rgb(151, 231, 151);
+    
+}
+.tarjetas:hover{
+    transform: translateY(-10px);
+}
+.tarjetas label{
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    line-height: 1.2;
+    margin: 10px 0 5px;
+}
+.tarjetas h2{
+    font-size: 1.2rem;
+    margin: 0 0 10px;
+
+  
+}
+.info-libro {
+    min-height: 70px; /* Asegura espacio fijo para título y precio */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+   
+}
+
+/*diseño laterales*/
+.Lateral{
+    background-color: rgb(180, 158, 125);
+    grid-area: Lateral;
+    border-radius: 15px;
+    margin-right: 0;
+    margin-top: 100px;
+}
+aside {
+  background-color: #f9f9f9;
+  border-left: 2px solid #ccc;
+  width: 95%;
+  font-family: 'Georgia', serif;
+}
+
+
+aside h3 {
+  margin-top: 20px;
+  font-size: 1.2em;
+  color: #333;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 5px;
+}
+
+.top-libros {
+  list-style: none;
+  padding-left: 0;
+}
+
+.top-libros li {
+  margin: 10px 30px;
+}
+
+.auto-scroll {
+  height: 80px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 10px;
+  padding: 10px;
+  background-color: fdfdfd;
+}
+
+.scroll-content {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.6s ease-in-out;
+}
+
+.scroll-content p {
+  height: 80px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pie {
+  grid-area: Pie;
+  background-color: rgb(114, 97, 74); 
+  color: #fff5e1; 
+  font-family: Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  text-align: center;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.pie p {
+  margin: 4px 0;
+}
+
+.pie a {
+  color: #f1d9b0;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.pie a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+html, body {
+  height: 100%;
+}
+/*Inicio*/
+.hero-recomendados {
+  background: linear-gradient(rgba(0, 0, 0, 0.368), rgba(0, 0, 0, 0.374)), url('imagenes/fondo\ hero.jpg') center/cover no-repeat;
+  color: rgb(240, 228, 184);
+  padding: 60px 20px;
+  text-align: center;
+    height: 500px;
+  border-radius: 15px;
+  
+}
+
+.hero {
+  margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.hero button {
+  margin-top: 30px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: rgb(63, 49, 29);
+  color: rgb(240, 228, 184);;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.recomendados {
+  max-width: 450px;
+  margin: 10px auto;
+}
+
+.slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.slider img {
+  width: 130px;
+  height: 180px;
+  object-fit: cover;
+  border: 4px solid white;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  margin-top: 15px;
+}
+
+.nav {
+  background: rgba(0,0,0,0.5);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 0 12px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.nav.left {
+  left: -40px;
+}
+
+.nav.right {
+  right: -40px;
+}
+
+#tituloLibro {
+  font-size: 1.2rem;
+  margin-top: 25px;
+}
+
+.nosotros-visual {
+  background: linear-gradient(rgba(0, 0, 0, 0.348), rgba(0, 0, 0, 0.562)), url('imagenes/expreso-textura-leer-cafe-madera.jpg') center/cover no-repeat;
+  background-size: cover;
+  background-position:top;
+  padding: 60px 20px;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+
+.contenedor-nosotros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.imagen-nosotros img {
+  width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.imagen-nosotros img:hover {
+  transform: scale(1.03);
+}
+
+.texto-nosotros {
+  max-width: 600px;
+  color: #42210b;
+}
+
+.texto-nosotros h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: rgb(163, 123, 83);
+}
+
+.texto-nosotros p {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  color: rgb(240, 228, 184);;
+}
+
+.beneficios {
+  padding: 40px;
+  text-align: center;
+}
+.beneficios ul {
+  list-style: none;
+  padding: 0;
+  font-size: 1.2rem;
+}
+.beneficios li {
+  margin: 10px 0;
+}
+html{
+    scroll-behavior: smooth;
+
+}
+section{
+    scroll-margin-top: 100px;
+}
+/*Carrito*/
+.carrito {
+  position: relative;
+  margin-right: 40px;
+}
+
+
+.carrito i {
+  font-size: 30px;
+  cursor: pointer;
+  color: rgb(63, 49, 29);
+  padding: 15px;
+  border-radius: 50%;
+  transition: color 0.3s ease;
+}
+.carrito i:hover {
+  background-color: rgb(148, 125, 86);; 
+}
+.contador-carrito {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+  justify-content: center ;
+  align-items: center;
+  display: flex;
+    width: 20px;
+  height: 20px;
+  
+}
+/* Estilos para el carrito tipo offcanvas */
+#offcanvasCarrito {
+  background-color: #fdf6ef !important; /* Fondo del panel */
+  color: #5e4632;
+  font-family: 'Georgia', serif;
+}
+
+#offcanvasCarrito .offcanvas-header,
+#offcanvasCarrito .offcanvas-footer {
+  background-color: #f0e0ce !important;
+  border: none !important;
+}
+
+#offcanvasCarrito .offcanvas-title {
+  font-weight: bold;
+  color: #4e3b29 !important;
+}
+
+#offcanvasCarrito .card {
+  border: 1px solid #dbc3a3;
+  background-color: #fffaf5;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+#offcanvasCarrito .card-body h6 {
+  color: #6a4b2f;
+  font-weight: bold;
+}
+
+#offcanvasCarrito .badge {
+  background-color: #b88f65 !important;
+}
+
+#offcanvasCarrito button.btn-outline-secondary {
+  border-color: #b88f65 !important;
+  color: #b88f65 !important;
+}
+
+#offcanvasCarrito button.btn-outline-secondary:hover {
+  background-color: #b88f65 !important;
+  color: white !important;
+}
+
+#offcanvasCarrito button.btn-outline-danger {
+  font-size: 0.8rem;
+  padding: 3px 8px;
+}
+
+#offcanvasCarrito .text-end strong {
+  color: #4e3b29;
+  font-size: 1.1rem;
+}
+/* Botón Cerrar dentro del carrito */
+#offcanvasCarrito .btn.btn-secondary {
+  background-color: #b88f65 !important; /* Marrón claro */
+  border: none !important;
+  color: white !important;
+}
+
+#offcanvasCarrito .btn.btn-secondary:hover {
+  background-color: #a4713c !important; /* Marrón un poco más oscuro */
+}
+
+/* Botón Ir a pagar dentro del carrito */
+#offcanvasCarrito .btn.btn-primary {
+  background-color: #80592d !important; /* Marrón más oscuro */
+  border: none !important;
+  color: white !important;
+}
+
+#offcanvasCarrito .btn.btn-primary:hover {
+  background-color: #5e3f1f !important; /* Aún más oscuro al pasar el mouse */
+}
+
