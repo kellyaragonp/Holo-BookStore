@@ -68,13 +68,6 @@ body{
   text-shadow: 1px 1px 4px black;
 }
 
-.Encabezado h1{
-    font-size: 3rem;
-    font-style: italic;
-    font-family:cursive;
-    text-transform:capitalize;
-    text-shadow: 1px 3px 2px gray;
-}
 /* Ocultar completamente el header al hacer scroll */
 .ocultar-header {
   opacity: 0;
@@ -102,7 +95,6 @@ body{
   height: 80px;
   
 }
-
 
 .links{
     display: flex;
@@ -159,8 +151,6 @@ body{
 #menu.scrolled ~ .Encabezado #logo-principal {
   display: none;
 }
-
-
 
 .Contenido{
     background-color:rgba(186, 154, 105, 0.253);
@@ -341,15 +331,17 @@ aside h3 {
 html, body {
   height: 100%;
 }
+.Contenido{
+  margin-top:50px;
+}
 /*Inicio*/
 .hero-recomendados {
   background: linear-gradient(rgba(0, 0, 0, 0.368), rgba(0, 0, 0, 0.374)), url('imagenes/fondo\ hero.jpg') center/cover no-repeat;
   color: rgb(240, 228, 184);
-  padding: 60px 20px;
+  padding: 20px 20px;
   text-align: center;
-    height: 500px;
+  height: 600px;
   border-radius: 15px;
-  
 }
 
 .hero {
