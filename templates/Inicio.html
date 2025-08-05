@@ -1,115 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='Inicio.css') }}">
-</head>
-<body class="Panel">
-    <header class="Encabezado">
-  <div class="fondo-header"></div>
-  <div class="contenido-header">
-    <img src="{{ url_for('static', filename='imagenes/logo-sin-fondo.png') }}" alt="Logo" class="logo"> 
-    <h1></h1>
-  </div>
-</header>
-    <nav class="Menu">
-        <ul class="links">
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="{{ url_for('mostrar_libros') }}">Libros</a></li>
-            <li><a href="#contacto">Contacto</a></li>
-            <li><a href="#nosotros">Nosotros</a></li>
-        </ul>
-    </nav>
+{% extends "layout.html" %}
 
-    <main class="Contenido">
-       <section class="hero-recomendados" id="inicio"> 
-            <div class="hero">
-                <h1>Holo BookStore</h1>
-                <p>Tu lugar favorito para encontrar historias inolvidables</p>
-                <button onclick="window.location.href='{{ url_for('mostrar_libros') }}'">Ver más...</button>
-            </div>
+{% block title %}Inicio{% endblock %}
 
-            <div id="recomendaciones" class="recomendados">
-                <h2>Libros Recomendados</h2>
-                <div class="slider">
-                    <button class="nav left">❮</button>
-                    <img id="portadaLibro" src="{{ url_for('static', filename='imagenes/' + recomendados[0][5]) }}" alt="Libro recomendado">
-                    <button class="nav right">❯</button>
-                </div>
-                <p id="tituloLibro">{{ recomendados[0][1] }} - {{ recomendados[0][2] }}</p>
-            </div>
-        </section>
-        <section class="nosotros-visual" id="nosotros">
-  <div class="contenedor-nosotros">
-    <div class="imagen-nosotros">
+{% block content %}
+
+<main class="Contenido">
+  <section class="hero-recomendados" id="inicio"> 
+    <div class="hero">
+      <h1>Holo BookStore</h1>
+      <p>Tu lugar favorito para encontrar historias inolvidables</p>
+      <button onclick="window.location.href='{{ url_for('libros') }}'">Ver más...</button>
     </div>
-    <div class="texto-nosotros">
-      <h2>Sobre Nosotros</h2>
-      <p>Somos lectores caóticos, antisociales funcionales con habilidades sociales limitadas… pero con un radar infalible para buenos libros.</p>
-      <p>No te vamos a juzgar si eliges libros solo por la portada (nos pasa), ni si lees los finales antes de empezar. Este sitio es para lectores de todos los moods: los que lloran con finales felices, los que aman los plot twists y los que solo quieren un chisme literario bien contado.</p>
-      <p>Aquí no vendemos solo libros. Vendemos obsesiones, traumas emocionales y excusas para cancelar planes sociales.</p>
-      <p>Si te gustan los spoilers, las historias intensas y el olor a páginas nuevas, bienvenidos No hacemos reseñas perfectas, hacemos confesiones lectoras.</p>
-        
+
+    <div id="recomendaciones" class="recomendados">
+      <h2>Libros Recomendados</h2>
+      <div class="slider">
+        <button class="nav left">❮</button>
+        <img id="portadaLibro" src="{{ url_for('static', filename='imagenes/' + recomendados[0][5]) }}" alt="Libro recomendado">
+        <button class="nav right">❯</button>
+      </div>
+      <p id="tituloLibro">{{ recomendados[0][1] }} - {{ recomendados[0][2] }}</p>
     </div>
-  </div>
-</section>
+  </section>
 
-        <section id="beneficios" class="beneficios">
-            <h2>¿Por qué elegirnos?</h2>
-            <ul>
-                <li>📚 Gran variedad de libros físicos y digitales</li>
-                <li>🚀 Envíos rápidos y seguros</li>
-                <li>💬 Recomendaciones personalizadas</li>
-                <li>🎁 Promociones semanales</li>
-            </ul>
-       </section>
+  <section class="nosotros-visual" id="nosotros">
+    <div class="contenedor-nosotros">
+      <div class="imagen-nosotros"></div>
+      <div class="texto-nosotros">
+        <h2>Sobre Nosotros</h2>
+        <p>Somos lectores caóticos, antisociales funcionales con habilidades sociales limitadas… pero con un radar infalible para buenos libros.</p>
+        <p>No te vamos a juzgar si eliges libros solo por la portada (nos pasa), ni si lees los finales antes de empezar. Este sitio es para lectores de todos los moods: los que lloran con finales felices, los que aman los plot twists y los que solo quieren un chisme literario bien contado.</p>
+        <p>Aquí no vendemos solo libros. Vendemos obsesiones, traumas emocionales y excusas para cancelar planes sociales.</p>
+        <p>Si te gustan los spoilers, las historias intensas y el olor a páginas nuevas, bienvenidos. No hacemos reseñas perfectas, hacemos confesiones lectoras.</p>
+      </div>
+    </div>
+  </section>
 
-    </main>
-    <aside class="Lateral">
-          <h3>🔥 Lo más vendido del mes</h3>
-        <ul class="top-libros">
-            <li>La Sombra del Viento – Carlos Ruiz Zafón</li>
-            <li>It Ends With Us – Colleen Hoover</li>
-            <li>Harry Potter y la Piedra Filosofal – J.K. Rowling</li>
-        </ul>
-        <h3>🧠 Trivia Literaria</h3>
-        <div id="trivia-box" class="auto-scroll">
-            <div class="scroll-content">
-                <p>"¿Cómo se llama el autor de Cien años de soledad?"</p>
-                <p>"¿Cuál es la saga donde aparece Katniss Everdeen?"</p>
-                <p>"¿En qué año se publicó Orgullo y prejuicio?"</p>
-                <p>"¿Qué casa de Hogwarts es famosa por su valentía?"</p>
-            </div>
-        </div>
-        <h3>📚 ¿Sabías que...?</h3>
-        <div id="curiosidades-box" class="auto-scroll">
-            <div class="scroll-content">
-                <p>"El libro más vendido después de la Biblia es Don Quijote."</p>
-                <p>"Drácula fue escrito en forma de cartas y diarios."</p>
-                <p>"Stephen King lanza entre 1 y 3 libros al año."</p>
-                <p>"La primera novela fue escrita en Japón en el año 1000."</p>
-            </div>
-        </div>
-    </aside>
-    <footer class="pie" id="contacto">
-            <h2>Contáctanos</h2>
-            <p>📍 Dirección: Calle Ficticia 123, Ciudad Literaria</p>
-       <p><strong>Contacto:</strong> contacto@mitienda.com | 📞 +57 302 652 5353</p>
-            <p><strong>Horario:</strong> Lunes a Viernes, 8:00am - 6:00pm</p>
-            <p>Síguenos en:
-                <a href="https://www.buscalibre.com.co/" target="_blank">Facebook</a> |
-                <a href=""https://www.buscalibre.com.co/" target="_blank"">Instagram</a> |
-                <a href=""https://www.buscalibre.com.co/" target="_blank"">TikTok</a>
-            </p>
-            <p>© 2025 Mi Tienda. Todos los derechos reservados.</p>
-    </footer>
-  
-    <script src="{{ url_for('static', filename='Inicio.js') }}"></script>
-      <script>
-  const libros = {{ recomendados | tojson | safe }};
-  iniciarSlider(libros);
-</script>
-</body>
-</html>
+  <section id="beneficios" class="beneficios">
+    <h2>¿Por qué elegirnos?</h2>
+    <ul>
+      <li>📚 Gran variedad de libros físicos y digitales</li>
+      <li>🚀 Envíos rápidos y seguros</li>
+      <li>💬 Recomendaciones personalizadas</li>
+      <li>🎁 Promociones semanales</li>
+    </ul>
+  </section>
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='Inicio.js') }}"></script>
+  <script>
+    const libros = {{ recomendados | tojson | safe }};
+    iniciarSlider(libros);
+  </script>
+{% endblock %}
